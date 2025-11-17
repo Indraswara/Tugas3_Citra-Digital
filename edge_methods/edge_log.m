@@ -1,10 +1,9 @@
 function [edge_binary, edge_strength] = edge_log(gray_img, sigma, threshold)
-%EDGE_LOG Laplacian of Gaussian edge detector.
+%EDGE_LOG Laplacian of Gaussian edge detector with zero-crossing gating.
     kernel = log_kernel(sigma);
     response = conv2(gray_img, kernel, 'same');
-    magnitude = abs(response);
-    edge_strength = normalize_to_unit(magnitude);
-    edge_binary = edge_strength > threshold;
+    edge_strength = normalize_to_unit(abs(response));
+    edge_binary = zero_crossing_edges(response, threshold);
 end
 
 function kernel = log_kernel(sigma)
